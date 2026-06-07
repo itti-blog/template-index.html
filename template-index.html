@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>無料テンプレート一覧｜ITTI-BLOG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #e8ede4;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 0 0 60px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 480px;
+      background: linear-gradient(160deg, #f5f7f0 0%, #faf9f5 60%, #f5f7f0 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 背景デコ */
+    .bg-deco { position: absolute; pointer-events: none; z-index: 0; }
+    .deco-circle-1 {
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(160,185,130,0.15);
+      top: -70px; right: -70px;
+    }
+    .deco-circle-2 {
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: rgba(180,200,150,0.12);
+      top: 220px; left: -60px;
+    }
+    .deco-leaf { font-size: 20px; opacity: 0.2; }
+    .deco-l1 { top: 80px; right: 20px; }
+    .deco-l2 { top: 360px; right: 14px; }
+    .deco-l3 { top: 170px; left: 10px; font-size: 14px; }
+
+    /* ヘッダー */
+    .hero {
+      position: relative; z-index: 1;
+      text-align: center;
+      padding: 40px 20px 12px;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .avatar-ring {
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      border: 3px solid #8aaa6a;
+      padding: 4px;
+      background: #fff;
+      margin: 0 auto 16px;
+      box-shadow: 0 4px 20px rgba(100,140,80,0.2);
+      overflow: hidden;
+    }
+    .avatar-ring img {
+      width: 100%; height: 100%;
+      object-fit: cover; border-radius: 50%;
+    }
+
+    .logo {
+      font-size: 34px; font-weight: 900;
+      color: #4a6a30;
+      letter-spacing: 0.06em; line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .catch {
+      font-size: 12px; color: #7a9060;
+      letter-spacing: 0.05em; margin-bottom: 4px;
+    }
+
+    /* タイトルバッジ */
+    .title-badge-wrap {
+      position: relative; z-index: 1;
+      margin: 16px 24px 0;
+      text-align: center;
+    }
+    .title-badge {
+      display: inline-block;
+      background: #fff;
+      border: 2px solid #a8c080;
+      border-radius: 50px;
+      padding: 12px 32px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #4a6a30;
+      letter-spacing: 0.06em;
+      box-shadow: 0 2px 8px rgba(100,140,60,0.1);
+    }
+
+    .page-desc {
+      position: relative; z-index: 1;
+      margin: 14px 28px 0;
+      font-size: 12px;
+      color: #7a8a70;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    /* セクションヘッダー */
+    .section-header {
+      margin: 24px 20px 16px;
+      background: linear-gradient(135deg, #7a9a55 0%, #9ab870 100%);
+      border-radius: 50px;
+      padding: 10px 20px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(80,120,40,0.2);
+      position: relative; z-index: 1;
+      animation: fadeUp 0.5s 0.1s ease both;
+    }
+    .section-header span {
+      font-size: 14px; font-weight: 700;
+      color: #fff; letter-spacing: 0.1em;
+    }
+
+    /* ボタンリスト */
+    .btn-list {
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative; z-index: 1;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 50px;
+      background: rgba(255,255,255,0.92);
+      border: 1.5px solid #c8daa8;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.18s cubic-bezier(.34,1.56,.64,1), box-shadow 0.18s;
+      box-shadow: 0 2px 10px rgba(80,120,40,0.08);
+      animation: fadeUp 0.4s ease both;
+    }
+    .btn:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 8px 22px rgba(80,120,40,0.16);
+      text-decoration: none;
+    }
+
+    .btn-icon {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      background: #f0f5e8;
+    }
+
+    .btn-text { flex: 1; }
+
+    .btn-title {
+      font-size: 14px; font-weight: 700;
+      color: #2a4a18; line-height: 1.4;
+    }
+
+    .btn-sub {
+      font-size: 11px; color: #7a9060;
+      margin-top: 2px; line-height: 1.4;
+    }
+
+    .btn-arrow {
+      flex-shrink: 0;
+      color: #a8c080; font-size: 20px;
+      font-weight: 300;
+    }
+
+    .btn:nth-child(1) { animation-delay: 0.15s; }
+    .btn:nth-child(2) { animation-delay: 0.2s; }
+    .btn:nth-child(3) { animation-delay: 0.25s; }
+    .btn:nth-child(4) { animation-delay: 0.3s; }
+
+    /* 注意書き */
+    .note {
+      position: relative; z-index: 1;
+      margin: 24px 20px 0;
+      background: rgba(255,255,255,0.75);
+      border-radius: 14px;
+      border: 1.5px dashed #b0c890;
+      padding: 16px 18px;
+      font-size: 12px;
+      color: #6a8050;
+      line-height: 1.9;
+      text-align: center;
+    }
+
+    /* フッター */
+    .footer {
+      text-align: center;
+      padding: 30px 0 16px;
+      font-size: 11px;
+      color: #9aaa80;
+      position: relative; z-index: 1;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="bg-deco deco-circle-1"></div>
+    <div class="bg-deco deco-circle-2"></div>
+    <div class="bg-deco deco-leaf deco-l1">🌿</div>
+    <div class="bg-deco deco-leaf deco-l2">🍃</div>
+    <div class="bg-deco deco-leaf deco-l3">✿</div>
+
+    <!-- ヘッダー -->
+    <div class="hero">
+      <div class="avatar-ring">
+        <img src="https://ichigonotane.com/wp-content/uploads/2026/06/すだち鯛ねこのコピー.png" alt="いちごのたねキャラクター">
+      </div>
+      <div class="logo">ITTI-BLOG</div>
+      <div class="catch">知る・使う・続ける　教育で毎日をもっと楽しく</div>
+    </div>
+
+    <!-- タイトル -->
+    <div class="title-badge-wrap">
+      <div class="title-badge">📋 無料テンプレート一覧</div>
+    </div>
+
+    <p class="page-desc">
+      お子さんの絵から心理を読み解くための<br>
+      テンプレートを無料でダウンロードできます。<br>
+      日々の子育てに、ぜひご活用ください。
+    </p>
+
+    <!-- カテゴリ -->
+    <div class="section-header">
+      <span>🌿 テンプレートカテゴリ 🌿</span>
+    </div>
+
+    <div class="btn-list">
+
+      <a href="https://ichigonotane.com/%e9%bb%92%e3%81%84%e7%b5%b5%e3%82%92%e6%8f%8f%e3%81%8f%e5%ad%90%e3%81%a9%e3%82%82%e3%81%ae%e5%bf%83%e7%90%86%e3%81%a8%e3%81%af%ef%bc%9f%e8%a6%aa%e3%81%8c%e3%81%a7%e3%81%8d%e3%82%8b%e3%82%b5%e3%83%9d/" class="btn" target="_blank" rel="noopener">
+        <div class="btn-icon">🖤</div>
+        <div class="btn-text">
+          <div class="btn-title">黒ばかり・暗い色を使う理由</div>
+          <div class="btn-sub">心理と見守り方を元教諭が解説</div>
+        </div>
+        <div class="btn-arrow">›</div>
+      </a>
+
+      <a href="https://ichigonotane.com/kodomo-kowai-e/" class="btn" target="_blank" rel="noopener">
+        <div class="btn-icon">👻</div>
+        <div class="btn-text">
+          <div class="btn-title">こわい絵を描いたときの対処法</div>
+          <div class="btn-sub">見極め方と声かけを元教諭が解説</div>
+        </div>
+        <div class="btn-arrow">›</div>
+      </a>
+
+      <a href="https://ichigonotane.com/%e3%81%8a%e6%af%8d%e3%81%95%e3%82%93%e3%81%8c%e4%b8%80%e7%95%aa%e5%a4%a7%e3%81%8d%e3%81%84%ef%bc%81%ef%bc%9f%e5%ad%90%e3%81%a9%e3%82%82%e3%81%ae%e5%ae%b6%e6%97%8f%e3%81%ae%e7%b5%b5%e3%81%a7%e3%82%8f/" class="btn" target="_blank" rel="noopener">
+        <div class="btn-icon">👩‍👧</div>
+        <div class="btn-text">
+          <div class="btn-title">お母さんが一番大きい絵の秘密</div>
+          <div class="btn-sub">家族の絵の心理を元教諭が解説</div>
+        </div>
+        <div class="btn-arrow">›</div>
+      </a>
+
+      <a href="https://ichigonotane.com/%e3%83%86%e3%83%b3%e3%83%97%e3%83%ac%e3%83%bc%e3%83%88%e4%b8%80%e8%a6%a7/" class="btn" target="_blank" rel="noopener">
+        <div class="btn-icon">📋</div>
+        <div class="btn-text">
+          <div class="btn-title">そのほか子どもの絵から<br>心理を読み解くテンプレート</div>
+          <div class="btn-sub">無料ダウンロード一覧はこちら</div>
+        </div>
+        <div class="btn-arrow">›</div>
+      </a>
+
+    </div>
+
+    <!-- 注意書き -->
+    <div class="note">
+      🌱 お子さんの絵からちょっとした気持ちの変化を読み取ったり<br>
+      素直な気持ちにほっこりしたり。<br>
+      育児がもっとたのしい時間になりますように。
+    </div>
+
+    <div class="footer">🍓 ITTI-BLOG 🍓<br>ichigonotane.com</div>
+  </div>
+</body>
+</html>
